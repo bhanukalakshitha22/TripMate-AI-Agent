@@ -8,6 +8,10 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
+# This is to allow nested events loop for async calls in fast api
+import nest_asyncio
+nest_asyncio.apply()
+
 from backend import run_travel_agent
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -73,6 +77,7 @@ async def travel_planner(request_data: TravelRequest):
                 "answer": result["answer"],
                 "flight_results": result["flight_results"],
                 "hotel_results": result["hotel_results"],
+                "weather_results": result["weather_results"],
                 "itinerary": result["itinerary"],
                 "llm_calls": result["llm_calls"],
             }

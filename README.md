@@ -21,7 +21,7 @@ all coordinated through a LangGraph workflow.
 - 📝 Structured travel itinerary generation
 - 🌐 FastAPI backend with a simple web interface
 - 💾 Conversation state persistence using PostgreSQL
-- ⚡ LLM-powered responses with Groq
+- ⚡ LLM-powered responses with Google Gemini
 
 ## Tech Stack
 
@@ -30,7 +30,7 @@ all coordinated through a LangGraph workflow.
 - Jinja2 + HTML/CSS/JavaScript frontend
 - LangGraph
 - LangChain
-- Groq LLMs
+- Google Gemini LLMs
 - PostgreSQL
 - Tavily API
 - AviationStack API
@@ -54,7 +54,7 @@ Before running the project locally, make sure you have:
 - Python 3.10 or newer installed
 - PostgreSQL running and accessible
 - API keys for:
-  - Groq
+  - Google (Gemini)
   - Tavily
   - AviationStack
 
@@ -64,7 +64,8 @@ Create a .env file in the project root with the following variables:
 
 ```env
 DATABASE_URL=postgresql://user:password@localhost:5432/travel_db
-GROQ_API_KEY=your_groq_api_key
+GOOGLE_API_KEY=your_google_api_key
+GOOGLE_MODEL=gemini-2.5-flash
 AVIATIONSTACK_API_KEY=your_aviationstack_api_key
 TAVILY_API_KEY=your_tavily_api_key
 DEFAULT_ORIGIN_IATA=DAC
